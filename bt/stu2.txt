@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract StudentData {
+
+    struct Student {
+        uint id;
+        string name;
+        uint age;
+        string course;
+    }
+
+    Student[] public students;
+
+    function addStudent(uint _id, string memory _name, uint _age, string memory _course) public {
+        students.push(Student(_id, _name, _age, _course));
+    }
+
+    function getStudentCount() public view returns (uint) {
+        return students.length;
+    }
+
+    function getStudent(uint index) public view returns (uint, string memory, uint, string memory) {
+        require(index < students.length, "Invalid index");
+        Student memory s = students[index];
+        return (s.id, s.name, s.age, s.course);
+    }
+
+    // Allow contract to receive Ether
+    receive() external payable {}
+
+    // Handle invalid function calls
+    fallback() external payable {}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+💡 Project Summary — Student Data Smart Contract
+1️⃣ Purpose
+
+You built a simple Ethereum smart contract in Solidity to store and manage student records using:
+
+Structures (struct) → to define a Student
+
+Arrays (Student[]) → to store multiple students
+
+2️⃣ Smart Contract Logic
+
+struct Student defines each student’s details: id, name, age, and course.
+
+addStudent() adds a new student to the array on the blockchain.
+
+getStudentCount() returns how many students exist.
+
+getStudent() fetches data of a student by their index.
+
+receive() and fallback() functions prevent transaction errors when ETH is sent accidentally.
+
+3️⃣ Deployment
+
+You deployed the contract on Remix Ethereum VM (London) (a local blockchain simulator).
+Remix generated and mined a transaction that:
+
+Created your contract
+
+Consumed gas (the execution cost for code running on Ethereum)
+
+4️⃣ Execution
+
+You used addStudent() → added one or more students (each call stored new data on-chain).
+
+You checked getStudentCount() → saw the number of entries increase.
+
+You verified getStudent(index) → retrieved your student’s stored details.
+
+5️⃣ Gas & Transaction Fee
+
+Each blockchain action (deploying or adding a student) required gas:
+
+Transaction cost → total gas × gas price
+
+This represents the computational fee miners (or the network) charge for processing your transaction.
+
+🧩 In Short:
+
+You successfully:
+
+Defined data structure (struct + array)
+
+Deployed a smart contract
+
+Stored and retrieved data on a blockchain
+
+Observed gas usage for real blockchain operations

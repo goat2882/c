@@ -1,0 +1,34 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SimpleBank {
+    // Store each user's balance
+    mapping(address => uint) public balances;
+
+    // Deposit money into the bank
+    function deposit() public payable {
+        require(msg.value > 0, "Deposit must be greater than 0");
+        balances[msg.sender] += msg.value;
+    }
+
+    // Withdraw money from the bank
+    function withdraw(uint _amount) public {
+        require(balances[msg.sender] >= _amount, "Not enough balance");
+        balances[msg.sender] -= _amount;
+        payable(msg.sender).transfer(_amount);
+    }
+
+    // Check balance
+    function showBalance() public view returns (uint) {
+        return balances[msg.sender];
+    }
+
+    // Fallback to accept Ether
+    fallback() external payable {
+        balances[msg.sender] += msg.value;
+    }
+
+    receive() external payable {
+        balances[msg.sender] += msg.value;
+    }
+}
