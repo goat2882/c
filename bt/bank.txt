@@ -1,0 +1,44 @@
+// --- CODE FOR Q3: BANK ACCOUNT ---
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.18;
+
+contract BankAccount {
+
+    // Maps a user's address to their balance
+    mapping(address => uint) public balances;
+
+    // Deposits Ether sent by the user
+    function deposit() public payable {
+        require(msg.value > 0, "Deposit must be greater than 0");
+        balances[msg.sender] += msg.value;
+    }
+
+    // Withdraws a specific amount back to your own wallet
+    function withdraw(uint _amount) public {
+        require(balances[msg.sender] >= _amount, "Insufficient funds");
+        
+        // Update balance first
+        balances[msg.sender] -= _amount;
+        
+        // Send the money
+        (bool success, ) = msg.sender.call{value: _amount}("");
+        require(success, "Transfer failed");
+    }
+
+    // Transfers a specific amount to another person's wallet
+    function transfer(address payable _to, uint _amount) public {
+        require(balances[msg.sender] >= _amount, "Insufficient funds");
+        
+        // Update your balance
+        balances[msg.sender] -= _amount;
+        
+        // Send the money to the recipient
+        (bool success, ) = _to.call{value: _amount}("");
+        require(success, "Transfer failed");
+    }
+
+    // Shows the balance of the caller
+    function showBalance() public view returns (uint) {
+        return balances[msg.sender];
+    }
+}
